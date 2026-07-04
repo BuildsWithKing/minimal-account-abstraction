@@ -54,7 +54,7 @@ contract ZkMinimalAccount is IAccount, Ownable {
     /// @dev Ensures that the caller is either the bootloader or the owner of the contract.
     modifier onlyBootLoaderOrOwner() {
         if (msg.sender != owner() && msg.sender != BOOTLOADER_FORMAL_ADDRESS) {
-            revert ZKMinimalAccount__NotFromBootLoader();
+            revert ZKMinimalAccount__NotFromBootLoaderOrOwner();
         }
         _;
     }
